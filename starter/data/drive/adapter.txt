@@ -1,0 +1,6 @@
+# Adapter pattern
+Slide 1. Problem: a class does what we need, but its interface is not the one our client calls. We cannot or do not want to change either side.
+Slide 2. Roles: Client, Target (the interface the client expects), Adaptee (the existing class), Adapter (implements Target, holds an Adaptee).
+Slide 3. Example: CheckoutService expects PaymentGateway.pay(amount). The old bank offers LegacyBank.sendXml(document). LegacyBankAdapter implements pay() by building the XML and calling sendXml().
+Slide 4. Consequences: the client does not change when the adaptee is replaced. Cost: one more class and one more call.
+Slide 5. Exercise: draw the class diagram of the payment example and mark the four roles.

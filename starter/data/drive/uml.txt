@@ -1,0 +1,5 @@
+# Modeling with UML
+Slide 1. Use case diagrams show what the system does for its actors.
+Slide 2. Class diagrams show structure: classes, attributes, operations, associations.
+Slide 3. Sequence diagrams show behavior over time: lifelines, messages, activations.
+Slide 4. Interface realization: dashed line with a hollow triangle. Association: solid line.

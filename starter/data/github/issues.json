@@ -1,0 +1,106 @@
+[
+  {
+    "id": 9000001,
+    "node_id": "I_kw000001",
+    "number": 1,
+    "state": "closed",
+    "title": "Set up the repository and README",
+    "body": "Group members, project topic, how to run.",
+    "user": {
+      "login": "deniz",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 11,
+        "name": "docs",
+        "color": "0075ca"
+      }
+    ],
+    "assignee": {
+      "login": "deniz",
+      "type": "User"
+    },
+    "comments": 2,
+    "created_at": "2026-12-10T09:00:00Z",
+    "html_url": "https://github.example/cs319-group/campus-market/issues/1"
+  },
+  {
+    "id": 9000002,
+    "node_id": "I_kw000002",
+    "number": 2,
+    "state": "open",
+    "title": "Checkout depends on the old bank API",
+    "body": "CheckoutService calls LegacyBank directly (src/checkout.py). FastPay has a different interface, so we would have to change every caller. See docs/design.md.",
+    "user": {
+      "login": "ece",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 12,
+        "name": "design",
+        "color": "0075ca"
+      }
+    ],
+    "assignee": {
+      "login": "ece",
+      "type": "User"
+    },
+    "comments": 4,
+    "created_at": "2026-12-11T09:00:00Z",
+    "html_url": "https://github.example/cs319-group/campus-market/issues/2"
+  },
+  {
+    "id": 9000003,
+    "node_id": "I_kw000003",
+    "number": 3,
+    "state": "open",
+    "title": "Draw the class diagram for the design report",
+    "body": "Hand-drawn first, then we discuss it in the meeting.",
+    "user": {
+      "login": "selin",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13,
+        "name": "uml",
+        "color": "0075ca"
+      }
+    ],
+    "assignee": {
+      "login": "selin",
+      "type": "User"
+    },
+    "comments": 0,
+    "created_at": "2026-12-12T09:00:00Z",
+    "html_url": "https://github.example/cs319-group/campus-market/issues/3"
+  },
+  {
+    "id": 9000004,
+    "node_id": "I_kw000004",
+    "number": 4,
+    "state": "open",
+    "title": "Search page is slow with many books",
+    "body": "More than 3 seconds with 500 books.",
+    "user": {
+      "login": "mert",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 14,
+        "name": "bug",
+        "color": "0075ca"
+      }
+    ],
+    "assignee": {
+      "login": "mert",
+      "type": "User"
+    },
+    "comments": 1,
+    "created_at": "2026-12-13T09:00:00Z",
+    "html_url": "https://github.example/cs319-group/campus-market/issues/4"
+  }
+]

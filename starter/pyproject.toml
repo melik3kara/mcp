@@ -1,0 +1,21 @@
+[project]
+name = "cs319-course-assistant"
+version = "0.1.0"
+description = "CS319 workshop: three MCP servers, one local open-source model"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp==2.4.1",          # speaks protocol revision 2026-07-28 and older ones
+    "ollama==0.6.5",       # Python client for the local model
+    "beautifulsoup4>=4.12",
+    "httpx>=0.27",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = false

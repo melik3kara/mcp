@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "course-site": {"command": "uv", "args": ["run", "course_site_server.py"]},
+    "drive": {"command": "uv", "args": ["run", "drive_server.py"]},
+    "github": {"command": "uv", "args": ["run", "github_server.py"]}
+  }
+}

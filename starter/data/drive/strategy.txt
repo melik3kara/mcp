@@ -1,0 +1,4 @@
+# Strategy pattern
+Slide 1. Problem: a class has several variants of one algorithm, chosen with a growing if-else chain.
+Slide 2. Solution: put each variant in its own class behind a common interface, and let the context hold one.
+Slide 3. Example: a Duck holds a FlyBehavior and can change it at run time.
