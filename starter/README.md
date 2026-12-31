@@ -7,7 +7,7 @@ The full task is in section 5 of the [handout](../docs/cs319-mcp-workshop.pdf).
 | `course_site_server.py` | MCP server for the course web site. A working example: read it first. | given |
 | `drive_server.py` | MCP server for Drive | **you** |
 | `github_server.py` | MCP server for GitHub | **you** |
-| `submission/` | Photos of your hand-drawn UML and one transcript | **you** |
+| `submission/` | Photos of your two hand-drawn diagrams and one transcript | **you** |
 | `apis/` | The sources' own APIs (the Adaptees). Do not change them. | given |
 | `data/` | List of the slides, saved course pages, a made-up group project | given |
 | `host.py` | A small AI application that connects the Ollama model to all servers | given |
