@@ -14,6 +14,8 @@ The full task is in section 5 of the [handout](../docs/cs319-mcp-workshop.pdf).
 | `servers.json` | The servers that the host starts | given |
 | `tests/` | Example tests for the given server | given |
 
+uv and Ollama are not installed yet? See page 2 of the handout.
+
 ## Commands
 
 ```bash

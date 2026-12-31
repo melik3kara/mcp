@@ -5,9 +5,19 @@ We connect an open-source model on your own computer to three sources: lecture s
 - **Handout and task:** [docs/cs319-mcp-workshop.pdf](docs/cs319-mcp-workshop.pdf)
 - **Starter code:** [starter/](starter/)
 
-## Quick start
+## Before the workshop
 
-Install [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com/download) first.
+Please do this at home. You need about 10 GB of free disk space. Page 2 of the handout has the same steps and a list of common problems.
+
+1. Install **uv**. It installs Python packages, runs Python projects, and downloads Python if you do not have it.
+   - macOS and Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+   - Check in a new terminal: `uv --version`
+2. Install **Ollama**. It downloads open-source AI models and runs them on your own computer.
+   - macOS and Windows: download it from [ollama.com/download](https://ollama.com/download) and open it once
+   - Linux: `curl -fsSL https://ollama.com/install.sh | sh`
+   - Check in a new terminal: `ollama -v`
+3. Get the code and the model. Every line of `check_setup.py` should say OK.
 
 ```bash
 git clone https://github.com/melik3kara/mcp.git
