@@ -1,6 +1,6 @@
 """GitHub MCP server: YOU write this one.
 
-Tools (see the assignment): list_issues, read_file, create_issue
+Tools (see section 5 of the handout): list_issues, read_file, create_issue
 Adaptee: apis/github_api.py (a mock of our group project's repository)
 """
 

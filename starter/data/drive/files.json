@@ -1,52 +1,47 @@
 [
   {
     "kind": "drive#file",
-    "id": "1aQ7xAdapterK2m9",
-    "name": "Ch08a Design Patterns - Adapter",
-    "mimeType": "application/vnd.google-apps.presentation",
-    "modifiedTime": "2026-11-10T08:30:00.000Z",
-    "size": "180000",
-    "webViewLink": "https://docs.google.com/presentation/d/1aQ7xAdapterK2m9/edit",
-    "localFile": "adapter.txt"
+    "id": "1VFbqA1Fj9gAdFPLI_Flvrb2ESBXNd9pj",
+    "name": "CS319 Ch08 Design Patterns - Adapter.pdf",
+    "mimeType": "application/pdf",
+    "modifiedTime": "2026-12-31T15:27:00.000Z",
+    "size": "305349",
+    "webViewLink": "https://drive.google.com/file/d/1VFbqA1Fj9gAdFPLI_Flvrb2ESBXNd9pj/view"
   },
   {
     "kind": "drive#file",
-    "id": "1bR3yFacadeW8n4",
-    "name": "Ch08b Design Patterns - Facade",
-    "mimeType": "application/vnd.google-apps.presentation",
-    "modifiedTime": "2026-11-11T08:30:00.000Z",
-    "size": "187311",
-    "webViewLink": "https://docs.google.com/presentation/d/1bR3yFacadeW8n4/edit",
-    "localFile": "facade.txt"
+    "id": "1ZT2k1bACZhJBKnj5j0UrJy458oQcErnI",
+    "name": "CS319 Ch08 Design Patterns - Facade.pdf",
+    "mimeType": "application/pdf",
+    "modifiedTime": "2026-12-31T15:27:00.000Z",
+    "size": "503877",
+    "webViewLink": "https://drive.google.com/file/d/1ZT2k1bACZhJBKnj5j0UrJy458oQcErnI/view"
   },
   {
     "kind": "drive#file",
-    "id": "1cT5zObserverP1q",
-    "name": "Ch08c Design Patterns - Observer",
-    "mimeType": "application/vnd.google-apps.presentation",
-    "modifiedTime": "2026-11-12T08:30:00.000Z",
-    "size": "194622",
-    "webViewLink": "https://docs.google.com/presentation/d/1cT5zObserverP1q/edit",
-    "localFile": "observer.txt"
+    "id": "1PQcauceKZoC49paXUi3HcPZm_hAqpgn2",
+    "name": "CS319 Ch08 Design Patterns - Strategy.pdf",
+    "mimeType": "application/pdf",
+    "modifiedTime": "2026-12-31T15:27:00.000Z",
+    "size": "1168926",
+    "webViewLink": "https://drive.google.com/file/d/1PQcauceKZoC49paXUi3HcPZm_hAqpgn2/view"
   },
   {
     "kind": "drive#file",
-    "id": "1dV9wStrategyH6s",
-    "name": "Ch08d Design Patterns - Strategy",
-    "mimeType": "application/vnd.google-apps.presentation",
-    "modifiedTime": "2026-11-13T08:30:00.000Z",
-    "size": "201933",
-    "webViewLink": "https://docs.google.com/presentation/d/1dV9wStrategyH6s/edit",
-    "localFile": "strategy.txt"
+    "id": "1Q9GBXqXsTLG7DULa8Moa2b2ZxebKqmoS",
+    "name": "CS319 Ch08 Design Patterns - Composite.pdf",
+    "mimeType": "application/pdf",
+    "modifiedTime": "2026-12-31T15:27:00.000Z",
+    "size": "197891",
+    "webViewLink": "https://drive.google.com/file/d/1Q9GBXqXsTLG7DULa8Moa2b2ZxebKqmoS/view"
   },
   {
     "kind": "drive#file",
-    "id": "1eX2vUmlModelJ7t",
-    "name": "Ch02 Modeling with UML",
-    "mimeType": "application/vnd.google-apps.presentation",
-    "modifiedTime": "2026-11-14T08:30:00.000Z",
-    "size": "209244",
-    "webViewLink": "https://docs.google.com/presentation/d/1eX2vUmlModelJ7t/edit",
-    "localFile": "uml.txt"
+    "id": "1HNR-PYe9mq1Sd-90U3gcb_THierSphY8",
+    "name": "CS319 Ch08 Design Patterns - Singleton.pdf",
+    "mimeType": "application/pdf",
+    "modifiedTime": "2026-12-31T15:27:00.000Z",
+    "size": "280120",
+    "webViewLink": "https://drive.google.com/file/d/1HNR-PYe9mq1Sd-90U3gcb_THierSphY8/view"
   }
 ]

@@ -1,12 +1,14 @@
 """Drive MCP server: YOU write this one.
 
-Tools (see the assignment): list_slides, read_slide
+Tools (see section 5 of the handout): list_slides, read_slide
 Adaptee: apis/drive_api.py
+Helper:  apis/pdf_text.py turns the bytes of a PDF into text
 """
 
 from mcp.server import MCPServer
 
 from apis.drive_api import DriveApi, DriveHttpError
+from apis.pdf_text import pdf_to_text
 
 mcp = MCPServer("drive", version="1.0.0")
 

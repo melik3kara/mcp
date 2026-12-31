@@ -1,37 +1,37 @@
-# Başlangıç kodu
+# Starter code
 
-Görevin tamamı [PDF'te](../docs/cs319-mcp-workshop.pdf), 5. bölümde.
+The full task is in section 5 of the [handout](../docs/cs319-mcp-workshop.pdf).
 
-| Dosya | Ne işe yarar? | Kim yazar? |
+| File | What is it? | Who writes it? |
 | --- | --- | --- |
-| `course_site_server.py` | Ders sitesi MCP sunucusu. Çalışan örnek; önce bunu okuyun. | hazır |
-| `drive_server.py` | Drive MCP sunucusu | **siz** |
-| `github_server.py` | GitHub MCP sunucusu | **siz** |
-| `apis/` | Üç kaynağın kendi API'leri (Adaptee). Değiştirmeyin. | hazır |
-| `host.py` | Ollama modelini bütün sunuculara bağlayan küçük AI uygulaması | hazır |
-| `servers.json` | Host'un başlatacağı sunucular | hazır |
-| `tests/` | MCP üzerinden geçen örnek testler | örnek hazır, gerisi **siz** |
-| `design/`, `transcripts/`, `writeup.md` | Teslim edeceğiniz diğer dosyalar | **siz** |
+| `course_site_server.py` | MCP server for the course web site. A working example: read it first. | given |
+| `drive_server.py` | MCP server for Drive | **you** |
+| `github_server.py` | MCP server for GitHub | **you** |
+| `submission/` | Photos of your hand-drawn UML and one transcript | **you** |
+| `apis/` | The sources' own APIs (the Adaptees). Do not change them. | given |
+| `data/` | List of the slides, saved course pages, a made-up group project | given |
+| `host.py` | A small AI application that connects the Ollama model to all servers | given |
+| `servers.json` | The servers that the host starts | given |
+| `tests/` | Example tests for the given server | given |
 
-## Komutlar
+## Commands
 
 ```bash
-uv run check_setup.py                # her şey kurulu mu?
-uv run host.py --list                # model hangi tool'ları görüyor?
-uv run host.py "sorunuz"             # tek soru
-uv run host.py                       # sohbet; çıkmak için boş satır
-uv run pytest                        # testler
+uv run check_setup.py                # is everything installed?
+uv run host.py --list                # which tools does the model see?
+uv run host.py "your question"       # one question
+uv run host.py                       # chat; an empty line quits
+uv run pytest                        # the example tests
 ```
 
-## Ayarlar (ortam değişkenleri)
+## Settings (environment variables)
 
-| Değişken | Etkisi |
+| Variable | Effect |
 | --- | --- |
-| `WORKSHOP_MODEL=qwen3.5:9b` | Başka bir Ollama modeli kullanır |
-| `WORKSHOP_FAIL=drive`, `site` ya da `github` | O kaynağı geçici olarak kapalı gösterir (hata kaydı için) |
-| `COURSE_SITE=live` | Kayıtlı sayfalar yerine gerçek ders sitesini okur |
-| `GOOGLE_API_KEY` ve `DRIVE_FOLDER_ID` | Örnek klasör yerine, bağlantısı olan herkese açık gerçek bir Drive klasörünü okur |
+| `WORKSHOP_MODEL=qwen3.5:9b` | Uses another Ollama model |
+| `WORKSHOP_FAIL=drive`, `site` or `github` | Pretends that this source is down |
+| `COURSE_SITE=live` | Reads the real course site instead of the saved pages |
 
-Windows PowerShell'de: `$env:WORKSHOP_FAIL="drive"; uv run host.py "..."`
+In Windows PowerShell: `$env:WORKSHOP_FAIL="drive"; uv run host.py "..."`
 
-Mock GitHub'da açtığınız issue'lar `data/github/issues_local.json` dosyasına yazılır. Başa dönmek için o dosyayı silin.
+Issues that you create in the mock GitHub are saved in `data/github/issues_local.json`. Delete that file to start over.

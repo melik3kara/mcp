@@ -74,5 +74,5 @@ class GitHubApi:
 
     @staticmethod
     def _failing() -> bool:
-        """WORKSHOP_FAIL=github makes every call fail, for the failure transcript."""
+        """WORKSHOP_FAIL=github makes every call fail, so you can see how your errors work."""
         return os.environ.get("WORKSHOP_FAIL") == "github"

@@ -1,5 +1,0 @@
-# Observer pattern
-Slide 1. Problem: several objects must react when one object changes, and the set of listeners changes at run time.
-Slide 2. Roles: Subject (attach, detach, notify), Observer (update), and their concrete classes.
-Slide 3. Example: WeatherData notifies every registered display.
-Slide 4. Consequences: loose coupling between subject and observers; the order of notifications is not guaranteed.

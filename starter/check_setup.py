@@ -18,6 +18,14 @@ report(sys.version_info >= (3, 11), f"Python {sys.version.split()[0]}", "install
 tests = subprocess.run([sys.executable, "-m", "pytest", "-q"], capture_output=True, text=True)
 report(tests.returncode == 0, "the example server answers over MCP", tests.stdout[-600:])
 try:
+    from apis.drive_api import DriveApi
+    drive = DriveApi()
+    for f in drive.files_list()["files"]:
+        drive.files_get_media(f["id"])  # keeps a copy for offline use
+    report(True, "lecture slides downloaded from Drive")
+except Exception as e:
+    report(False, "lecture slides downloaded from Drive", f"check your internet connection ({e})")
+try:
     import ollama
     names = [m.model for m in ollama.list().models]
     report(True, "Ollama is running")

@@ -1,5 +1,0 @@
-# Facade pattern
-Slide 1. Problem: a client must call many classes of a subsystem in the right order.
-Slide 2. Solution: one class with a small, high-level interface in front of the subsystem.
-Slide 3. Example: HomeTheaterFacade.watchMovie() dims the lights, lowers the screen and starts the player.
-Slide 4. Adapter or Facade? Adapter converts an interface into the one the client expects. Facade makes a subsystem simpler to use.

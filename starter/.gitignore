@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 .env
 data/github/issues_local.json
+data/drive/cache/

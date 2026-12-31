@@ -1,11 +1,14 @@
-"""ADAPTEE 1: a Google Drive folder with the lecture slides. Do not change this file.
+"""ADAPTEE 1: a Google Drive folder with the CS319 design pattern slides. Do not change this file.
 
-Its interface follows the Google Drive v3 REST API: camelCase JSON, opaque file
-ids, a query language, and an exception for every HTTP error.
+The folder is real and public:
+https://drive.google.com/drive/folders/1ylA2fuIGgOjeety-vsKcYb49UFfR_Om7
 
-Default: a simulated folder in data/drive, so nobody needs a Google account.
-Real folder: share it as "anyone with the link", then set GOOGLE_API_KEY and
-DRIVE_FOLDER_ID. The two methods below then call the real API.
+Its interface follows the Google Drive v3 API: camelCase JSON, opaque file ids,
+PDF content as raw bytes, and an exception for every HTTP error.
+
+Listing a folder through the real API needs a key, so the list is a saved copy
+(data/drive/files.json). File contents come from Drive the first time and from
+data/drive/cache after that, so the workshop also works offline.
 """
 
 import json
@@ -15,11 +18,12 @@ from pathlib import Path
 import httpx
 
 DATA = Path(__file__).parent.parent / "data" / "drive"
-BASE = "https://www.googleapis.com/drive/v3/files"
+CACHE = DATA / "cache"
+DOWNLOAD = "https://drive.usercontent.google.com/download"
 
 
 class DriveHttpError(Exception):
-    """404: no such file. 429 or 503: temporary, the same call may work later."""
+    """status 404: no such file. 429 or 503: temporary, the same call may work later."""
 
     def __init__(self, status: int, reason: str):
         super().__init__(f"<HttpError {status} \"{reason}\">")
@@ -28,47 +32,43 @@ class DriveHttpError(Exception):
 
 
 class DriveApi:
-    def __init__(self):
-        self._key = os.environ.get("GOOGLE_API_KEY")
-        self._folder = os.environ.get("DRIVE_FOLDER_ID")
-        self._live = bool(self._key and self._folder)
-
     def files_list(self, name_contains: str = "") -> dict:
         """Files in the folder: {"kind": ..., "files": [{"id", "name", "mimeType", ...}]}"""
         self._maybe_fail()
-        if not self._live:
-            files = json.loads((DATA / "files.json").read_text(encoding="utf-8"))
-            hits = [f for f in files if name_contains.lower() in f["name"].lower()]
-            return {"kind": "drive#fileList", "incompleteSearch": False, "files": hits}
-        q = f"'{self._folder}' in parents and trashed = false"
-        if name_contains:
-            safe = name_contains.replace("\\", "\\\\").replace("'", "\\'")
-            q += f" and name contains '{safe}'"
-        fields = "kind,incompleteSearch,files(id,name,mimeType,modifiedTime,size,webViewLink)"
-        return self._get(BASE, q=q, fields=fields).json()
+        hits = [f for f in self._files() if name_contains.lower() in f["name"].lower()]
+        return {"kind": "drive#fileList", "incompleteSearch": False, "files": hits}
 
-    def files_export(self, fileId: str, mimeType: str = "text/plain") -> bytes:
-        """The content of one Google Slides or Docs file, as plain text bytes."""
+    def files_get_media(self, fileId: str) -> bytes:
+        """The content of one file: the raw bytes of a PDF."""
         self._maybe_fail()
-        if not self._live:
-            files = json.loads((DATA / "files.json").read_text(encoding="utf-8"))
-            for f in files:
-                if f["id"] == fileId:
-                    return (DATA / f["localFile"]).read_bytes()
+        if fileId not in [f["id"] for f in self._files()]:
             raise DriveHttpError(404, f"File not found: {fileId}.")
-        return self._get(f"{BASE}/{fileId}/export", mimeType=mimeType).content
+        cached = CACHE / f"{fileId}.pdf"
+        if not cached.exists():
+            content = self._download(fileId)
+            CACHE.mkdir(exist_ok=True)
+            cached.write_bytes(content)
+        return cached.read_bytes()
 
-    def _get(self, url: str, **params) -> httpx.Response:
+    @staticmethod
+    def _files() -> list[dict]:
+        return json.loads((DATA / "files.json").read_text(encoding="utf-8"))
+
+    @staticmethod
+    def _download(file_id: str) -> bytes:
         try:
-            r = httpx.get(url, params={**params, "key": self._key}, timeout=20)
+            r = httpx.get(DOWNLOAD, params={"id": file_id, "export": "download"},
+                          timeout=30, follow_redirects=True)
         except httpx.TransportError as e:
             raise DriveHttpError(503, f"network problem: {type(e).__name__}") from None
         if r.status_code != 200:
             raise DriveHttpError(r.status_code, r.reason_phrase)
-        return r
+        if not r.content.startswith(b"%PDF"):
+            raise DriveHttpError(503, "Drive did not return the file")
+        return r.content
 
     @staticmethod
     def _maybe_fail():
-        """WORKSHOP_FAIL=drive makes every call fail, for the failure transcript."""
+        """WORKSHOP_FAIL=drive makes every call fail, so you can see how your errors work."""
         if os.environ.get("WORKSHOP_FAIL") == "drive":
             raise DriveHttpError(503, "Service Unavailable")
