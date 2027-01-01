@@ -44,6 +44,7 @@ async def connect(stack: AsyncExitStack) -> tuple[dict, list]:
     for server, c in config.items():
         params = StdioServerParameters(command=c["command"], args=c["args"], cwd=str(HERE),
                                        env={**os.environ, **c.get("env", {})})
+        # This is the MCP client: a connection to one server. The loop makes one per server.
         client = await stack.enter_async_context(Client(params))
         tools = (await client.list_tools()).tools
         print(f"[connected] {server}: {', '.join(t.name for t in tools) or '(no tools yet)'}")
