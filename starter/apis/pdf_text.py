@@ -1,4 +1,4 @@
-"""A helper for your Drive adapter: the text inside a PDF. Do not change this file."""
+"""A helper for your Drive server: the text inside a PDF. Do not change this file."""
 
 from io import BytesIO
 

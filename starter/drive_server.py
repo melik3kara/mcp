@@ -12,9 +12,12 @@ from apis.pdf_text import pdf_to_text
 
 mcp = MCPServer("drive", version="1.0.0")
 
+# TODO 1 and 2 are recommended, not required. With them, you change only the adapter
+# if the slides move to another place. Without them, your tools call DriveApi directly.
+#
 # TODO 1: SlideSource (Target): the interface your tools want to call.
 # TODO 2: DriveSlideSource (Adapter): implements it by calling DriveApi (Adaptee).
-# TODO 3: the tools, written with @mcp.tool(...). They call the Target only.
+# TODO 3 (required): the tools, written with @mcp.tool(...).
 
 
 if __name__ == "__main__":
